@@ -1,1 +1,35 @@
-# flor
+# flor .
+
+A portfolio case study page for **Flor**, an imagined fragrance campaign: studio photography and creative direction by Mackenzie Clark, with product images made with generative AI.
+
+The page is plain HTML and CSS, built from the "Desktop" frame (1280px wide) of the Flor Figma file.
+
+## Run it
+
+Open `index.html` in a browser, or serve the folder:
+
+```sh
+python3 -m http.server 8000
+```
+
+## Layout
+
+On screens 760px and wider, every element sits where it does in Figma. The `--x`, `--y`, `--w` and `--h` values on each element are the Figma positions and sizes in pixels, and they scale down evenly when the window is narrower than 1280px. Below 760px the page becomes one stacked column.
+
+## Photos
+
+The page expects these files in `img/` (Figma layer name in brackets):
+
+| File | Figma layer |
+| --- | --- |
+| `model-standing.jpg` | IMG_2756 1 |
+| `bottle-tall.jpg` | Frame 27 (bottle with label) |
+| `model-seated.jpg` | flor 3 1 |
+| `model-portrait.jpg` | flor 1 2 |
+| `model-full.jpg` | flor 4 1 |
+| `bottle-squat.jpg` | Frame 28 (squat bottle with label) |
+| `model-parasol.jpg` | parasal 1 |
+| `bottle-vintage.jpg` | A vintage brown glas 1 |
+| `model-closing.jpg` | flor 2 1 |
+
+Export each layer as JPG at 2x so the 20% tint overlays and bottle labels are baked in.

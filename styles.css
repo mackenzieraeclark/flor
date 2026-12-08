@@ -1,0 +1,206 @@
+/*
+  flor . case study page
+  Built from the "Desktop" frame (1280px wide) in the Flor Figma file.
+  On wide screens every element keeps its Figma position: --x, --y, --w and --h
+  are the Figma values in px, and --u scales them down when the window is
+  narrower than 1280px. Below 760px the page switches to a single stacked column.
+*/
+
+:root {
+  --u: calc(min(100vw, 1280px) / 1280);
+  --sage: #e5e6db;
+  --ink: #000;
+  --muted: #727272;
+  --paper: #fff;
+  --off-white: #f5f5f5;
+  --font: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 400;
+  line-height: normal;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; background: #ecebe5; color: transparent; }
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, p, dl, dd { margin: 0; }
+
+.page {
+  position: relative;
+  width: min(100%, 1280px);
+  margin: 0 auto;
+}
+
+/* Wide screens keep every element exactly where it sits in Figma */
+.abs {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+}
+.abs[style*="--w"] { width: calc(var(--w) * var(--u)); }
+img.abs { height: calc(var(--h) * var(--u)); object-fit: cover; }
+.center { text-align: center; }
+
+section, header, footer { position: relative; }
+
+/* Header: sits on top of the sage hero */
+.site-header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(184 * var(--u));
+  z-index: 2;
+}
+.brand { display: flex; flex-direction: column; gap: calc(9 * var(--u)); }
+.brand-name { font-size: max(12px, calc(16 * var(--u))); }
+.brand-role { font-size: max(10px, calc(12 * var(--u))); }
+.site-nav { display: flex; gap: calc(22 * var(--u)); font-size: max(12px, calc(16 * var(--u))); }
+.site-nav a:hover, .brand:hover .brand-name { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Hero */
+.hero { height: calc(724 * var(--u)); background: var(--sage); }
+
+.eyebrow { font-size: calc(20 * var(--u)); }
+
+.wordmark {
+  font-size: calc(88 * var(--u));
+  font-weight: 500;
+  line-height: calc(103 * var(--u));
+  white-space: nowrap;
+}
+
+.credits {
+  display: grid;
+  grid-template-columns: 153fr 100fr 153fr 100fr 116fr 100fr 60fr;
+}
+.credits > div:nth-child(1) { grid-column: 1; }
+.credits > div:nth-child(2) { grid-column: 3; }
+.credits > div:nth-child(3) { grid-column: 5; white-space: nowrap; }
+.credits > div:nth-child(4) { grid-column: 7; }
+.credits dt { font-size: calc(15 * var(--u)); font-weight: 600; color: var(--muted); }
+.credits dd { font-size: calc(17 * var(--u)); }
+
+/* Sections */
+.gallery { height: calc(5043 * var(--u)); }
+.feature { height: calc(2546 * var(--u)); overflow: hidden; }
+.closing { height: calc(1417 * var(--u)); }
+
+.section-title { font-size: calc(59 * var(--u)); font-weight: 500; line-height: 1.17; }
+.intro .body-copy { margin-top: calc(26 * var(--u)); }
+.body-copy { font-size: calc(20 * var(--u)); line-height: 1.17; }
+
+.feature-copy { font-size: calc(24.8 * var(--u)); line-height: 1.17; }
+.feature-bg { z-index: 0; }
+.feature-copy, .feature .bottle { z-index: 1; }
+
+/* Footer: next project */
+.next-project {
+  height: calc(301 * var(--u));
+  background: var(--ink);
+  color: var(--off-white);
+}
+.next-link {
+  display: flex;
+  align-items: center;
+  gap: calc(34 * var(--u));
+  font-size: calc(88 * var(--u));
+  font-weight: 500;
+  line-height: calc(103 * var(--u));
+}
+.next-circle {
+  display: grid;
+  place-items: center;
+  width: calc(61 * var(--u));
+  height: calc(61 * var(--u));
+  margin: calc(12 * var(--u)) calc(12 * var(--u)) 0;
+  border-radius: 50%;
+  background: var(--off-white);
+  color: var(--ink);
+  transition: transform 0.25s ease;
+}
+.next-circle svg { width: calc(28 * var(--u)); height: auto; }
+.next-link:hover .next-circle,
+.next-link:focus-visible .next-circle { transform: translateX(6px); }
+
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* Phones: one stacked column, same order as the design */
+@media (max-width: 760px) {
+  .abs,
+  .abs[style*="--w"],
+  img.abs {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+
+  .site-header {
+    position: static;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding: 24px 20px 0;
+    background: var(--sage);
+  }
+  .brand { gap: 6px; }
+  .site-nav { gap: 16px; }
+
+  .hero, .gallery, .feature, .closing, .next-project { height: auto; }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 64px 20px 56px;
+  }
+  .eyebrow { font-size: 16px; }
+  .wordmark { font-size: 64px; line-height: 1.17; }
+  .credits {
+    width: 100%;
+    margin-top: 40px;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
+  }
+  .credits > div:nth-child(n) { grid-column: auto; }
+  .credits dt { font-size: 13px; }
+  .credits dd { font-size: 15px; }
+
+  .gallery, .closing {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 40px 20px;
+  }
+  .gallery img:nth-of-type(2) { width: 75%; align-self: flex-end; }
+  .gallery .bottle:last-child { width: 75%; align-self: center; }
+  .section-title { font-size: 40px; }
+  .body-copy { font-size: 17px; }
+  .intro .body-copy { margin-top: 12px; }
+
+  .feature { display: grid; }
+  .feature > * { grid-area: 1 / 1; }
+  .feature-bg { width: 100%; height: 100%; min-height: 140vw; object-fit: cover; }
+  .feature-copy { align-self: start; padding: 24px 20px; font-size: 17px; }
+  .feature .bottle { align-self: end; justify-self: center; width: 60%; margin-bottom: 40px; }
+
+  .closing .wordmark { margin-top: 16px; font-size: 56px; }
+
+  .next-project { padding: 56px 20px; display: flex; justify-content: flex-end; }
+  .next-link { font-size: 56px; line-height: 1.17; gap: 20px; }
+  .next-circle { width: 52px; height: 52px; margin: 8px 0 0; }
+  .next-circle svg { width: 24px; }
+}
