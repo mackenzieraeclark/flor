@@ -18,7 +18,7 @@ On screens 760px and wider, every element sits where it does in Figma. The `--x`
 
 ## Photos
 
-The page expects these files in `img/` (Figma layer name in brackets):
+The photos live in `img/` (Figma layer name in brackets):
 
 | File | Figma layer |
 | --- | --- |
@@ -27,9 +27,9 @@ The page expects these files in `img/` (Figma layer name in brackets):
 | `model-seated.jpg` | flor 3 1 |
 | `model-portrait.jpg` | flor 1 2 |
 | `model-full.jpg` | flor 4 1 |
-| `bottle-squat.jpg` | Frame 28 (squat bottle with label) |
+| `model-crouching.jpg` | Frame 28 (flor squat) |
 | `model-parasol.jpg` | parasal 1 |
 | `bottle-vintage.jpg` | A vintage brown glas 1 |
 | `model-closing.jpg` | flor 2 1 |
 
-Export each layer as JPG at 2x so the 20% tint overlays and bottle labels are baked in.
+Each was exported from Figma as JPG at 2x, so the 20% tint overlays and bottle labels are baked in, then recompressed (quality 80, max 2000px wide).
