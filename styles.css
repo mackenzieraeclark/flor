@@ -3,11 +3,12 @@
   Built from the "Desktop" frame (1280px wide) in the Flor Figma file.
   On wide screens every element keeps its Figma position: --x, --y, --w and --h
   are the Figma values in px, and --u scales them down when the window is
-  narrower than 1280px. Below 760px the page switches to a single stacked column.
+  narrower than 1280px, so phones show the same layout, scaled down.
 */
 
 :root {
-  --u: calc(min(100vw, 1280px) / 1280);
+  /* 1 Figma px, measured against the page width (so scrollbars never clip the right edge) */
+  --u: calc(100cqw / 1280);
   --sage: #e5e6db;
   --ink: #000;
   --muted: #727272;
@@ -40,6 +41,7 @@ h1, h2, p, dl, dd { margin: 0; }
 
 .page {
   position: relative;
+  container-type: inline-size;
   width: min(100%, 1280px);
   margin: 0 auto;
 }
@@ -63,11 +65,27 @@ section, header, footer { position: relative; }
   height: calc(184 * var(--u));
   z-index: 2;
 }
-.brand { display: flex; flex-direction: column; gap: calc(9 * var(--u)); }
-.brand-name { font-size: max(12px, calc(16 * var(--u))); }
-.brand-role { font-size: max(10px, calc(12 * var(--u))); }
-.site-nav { display: flex; gap: calc(22 * var(--u)); font-size: max(12px, calc(16 * var(--u))); }
-.site-nav a:hover, .brand:hover .brand-name { text-decoration: underline; text-underline-offset: 3px; }
+.brand { display: flex; align-items: center; gap: calc(10 * var(--u)); }
+.brand-name {
+  font-size: calc(16 * var(--u));
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, calc(1 * var(--u)));
+  text-underline-offset: calc(4 * var(--u));
+}
+/* Same arrow-in-a-circle link icon as the portfolio landing page */
+.link-icon {
+  display: grid;
+  place-items: center;
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.link-icon svg { width: 50%; height: 50%; }
+.brand:hover .link-icon,
+.brand:focus-visible .link-icon { background: #fff; transform: translate(1px, -1px); }
 
 /* Hero */
 .hero { height: calc(724 * var(--u)); background: var(--sage); }
@@ -105,102 +123,4 @@ section, header, footer { position: relative; }
 .feature-bg { z-index: 0; }
 .feature-copy, .feature .bottle { z-index: 1; }
 
-/* Footer: next project */
-.next-project {
-  height: calc(301 * var(--u));
-  background: var(--ink);
-  color: var(--off-white);
-}
-.next-link {
-  display: flex;
-  align-items: center;
-  gap: calc(34 * var(--u));
-  font-size: calc(88 * var(--u));
-  font-weight: 500;
-  line-height: calc(103 * var(--u));
-}
-.next-circle {
-  display: grid;
-  place-items: center;
-  width: calc(61 * var(--u));
-  height: calc(61 * var(--u));
-  margin: calc(12 * var(--u)) calc(12 * var(--u)) 0;
-  border-radius: 50%;
-  background: var(--off-white);
-  color: var(--ink);
-  transition: transform 0.25s ease;
-}
-.next-circle svg { width: calc(28 * var(--u)); height: auto; }
-.next-link:hover .next-circle,
-.next-link:focus-visible .next-circle { transform: translateX(6px); }
-
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-
-/* Phones: one stacked column, same order as the design */
-@media (max-width: 760px) {
-  .abs,
-  .abs[style*="--w"],
-  img.abs {
-    position: static;
-    width: auto;
-    height: auto;
-  }
-
-  .site-header {
-    position: static;
-    height: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 16px;
-    padding: 24px 20px 0;
-    background: var(--sage);
-  }
-  .brand { gap: 6px; }
-  .site-nav { gap: 16px; }
-
-  .hero, .gallery, .feature, .closing, .next-project { height: auto; }
-
-  .hero {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 64px 20px 56px;
-  }
-  .eyebrow { font-size: 16px; }
-  .wordmark { font-size: 64px; line-height: 1.17; }
-  .credits {
-    width: 100%;
-    margin-top: 40px;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px 16px;
-  }
-  .credits > div:nth-child(n) { grid-column: auto; }
-  .credits dt { font-size: 13px; }
-  .credits dd { font-size: 15px; }
-
-  .gallery, .closing {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    padding: 40px 20px;
-  }
-  .gallery img:nth-of-type(2) { width: 75%; align-self: flex-end; }
-  .gallery .narrow { width: 75%; align-self: center; }
-  .section-title { font-size: 40px; }
-  .body-copy { font-size: 17px; }
-  .intro .body-copy { margin-top: 12px; }
-
-  .feature { display: grid; }
-  .feature > * { grid-area: 1 / 1; }
-  .feature-bg { width: 100%; height: 100%; min-height: 140vw; object-fit: cover; }
-  .feature-copy { align-self: start; padding: 24px 20px; font-size: 17px; }
-  .feature .bottle { align-self: end; justify-self: center; width: 60%; margin-bottom: 40px; }
-
-  .closing .wordmark { margin-top: 16px; font-size: 56px; }
-
-  .next-project { padding: 56px 20px; display: flex; justify-content: flex-end; }
-  .next-link { font-size: 56px; line-height: 1.17; gap: 20px; }
-  .next-circle { width: 52px; height: 52px; margin: 8px 0 0; }
-  .next-circle svg { width: 24px; }
-}

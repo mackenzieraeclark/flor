@@ -14,7 +14,7 @@ python3 -m http.server 8000
 
 ## Layout
 
-On screens 760px and wider, every element sits where it does in Figma. The `--x`, `--y`, `--w` and `--h` values on each element are the Figma positions and sizes in pixels, and they scale down evenly when the window is narrower than 1280px. Below 760px the page becomes one stacked column.
+Every element sits where it does in Figma at every screen size. The `--x`, `--y`, `--w` and `--h` values on each element are the Figma positions and sizes in pixels, and they scale down evenly when the window is narrower than 1280px, so phones show the same design in miniature.
 
 ## Photos
 
