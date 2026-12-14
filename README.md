@@ -34,7 +34,6 @@ These were generated with AI in Figma (gpt-image) for the campaign, in the same 
 
 | File | Shows |
 | --- | --- |
-| `windowsill-home.jpg` | The bottle on a sunlit windowsill |
 | `product-family.jpg` | 100ml, 50ml and 15ml bottles on a plinth |
 | `technical-drawing.jpg` | Packaging line drawings |
 | `shared-table.jpg` | Friends passing the bottle across a table |
