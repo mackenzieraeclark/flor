@@ -28,8 +28,16 @@ The photos live in `img/` (Figma layer name in brackets):
 | `model-portrait.jpg` | flor 1 2 |
 | `model-full.jpg` | flor 4 1 |
 | `model-crouching.jpg` | Frame 28 (flor squat) |
-| `model-parasol.jpg` | parasal 1 |
-| `bottle-vintage.jpg` | A vintage brown glas 1 |
 | `model-closing.jpg` | flor 2 1 |
+
+These were generated with AI in Figma (gpt-image) for the campaign, in the same flor bottle and palette:
+
+| File | Shows |
+| --- | --- |
+| `windowsill-home.jpg` | The bottle on a sunlit windowsill |
+| `product-family.jpg` | 100ml, 50ml and 15ml bottles on a plinth |
+| `technical-drawing.jpg` | Packaging line drawings |
+| `shared-table.jpg` | Friends passing the bottle across a table |
+| `flat-lay.jpg` | The bottle on linen with petals and lace |
 
 Each was exported from Figma as JPG at 2x, so the 20% tint overlays and bottle labels are baked in, then recompressed (quality 80, max 2000px wide).
