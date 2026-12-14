@@ -121,6 +121,7 @@ section, header, footer { position: relative; }
 .section-title { font-size: calc(59 * var(--u)); font-weight: 500; line-height: 1.17; }
 .intro .body-copy { margin-top: calc(26 * var(--u)); }
 .body-copy { font-size: calc(20 * var(--u)); line-height: 1.17; }
+.about-copy { font-size: calc(24.8 * var(--u)); line-height: 1.17; }
 
 
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
