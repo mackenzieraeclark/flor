@@ -114,8 +114,8 @@ section, header, footer { position: relative; }
 .gallery { height: calc(2838 * var(--u)); }
 .collection { height: calc(1858 * var(--u)); background: var(--sage); }
 .gallery-2 { height: calc(1861 * var(--u)); }
-.community { height: calc(1300 * var(--u)); }
-.about { height: calc(538 * var(--u)); }
+.community { height: calc(1460 * var(--u)); }
+.about { height: calc(700 * var(--u)); }
 .closing { height: calc(1277 * var(--u)); }
 
 .label { margin: 0 0 calc(10 * var(--u)); line-height: 1.2; font-size: calc(15 * var(--u)); font-weight: 600; color: var(--muted); }
