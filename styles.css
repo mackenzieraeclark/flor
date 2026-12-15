@@ -65,6 +65,7 @@ section, header, footer { position: relative; }
   height: calc(184 * var(--u));
   z-index: 2;
 }
+.header-links { display: flex; flex-direction: column; align-items: flex-start; gap: calc(10 * var(--u)); }
 .brand { display: flex; align-items: center; gap: calc(10 * var(--u)); }
 .brand-name {
   font-size: calc(16 * var(--u));
