@@ -128,3 +128,19 @@ section, header, footer { position: relative; }
 
 
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* Sage bands reach the edges of the window, even past 1280px */
+.hero,
+.collection {
+  box-shadow: 0 0 0 100vmax var(--sage);
+  clip-path: inset(0 -100vmax);
+}
+
+/* Gentle parallax: script.js sets --py on each photo as it scrolls past */
+img.abs {
+  transform: translate3d(0, var(--py, 0px), 0);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  img.abs { transform: none; will-change: auto; }
+}
