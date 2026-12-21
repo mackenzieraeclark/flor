@@ -36,7 +36,6 @@ These were generated with AI in Figma (gpt-image) for the campaign, in the same 
 | --- | --- |
 | `product-family.jpg` | 100ml, 50ml and 15ml bottles on a plinth |
 | `technical-drawing.jpg` | Packaging line drawings |
-| `shared-table.jpg` | Friends passing the bottle across a table |
 | `flat-lay.jpg` | The bottle on linen with petals and lace |
 
 Each was exported from Figma as JPG at 2x, so the 20% tint overlays and bottle labels are baked in, then recompressed (quality 80, max 2000px wide).
